@@ -57,10 +57,10 @@
             perspective: 1000px;
         }
 
-        /* Cartucho 3D SNES */
+        /* Cartucho 3D SNES estilo americano */
         .cartridge-wrapper {
             width: 100%;
-            padding: 25px 12px 18px 12px;
+            padding: 24px 14px 14px 14px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -69,71 +69,81 @@
             cursor: pointer;
         }
 
-        .snes-cart-body {
-            width: 286px;
-            height: 182px;
+        .snes-cart-shell {
+            width: 312px;
             position: relative;
-            background: linear-gradient(180deg, #565963 0%, #3a3d45 55%, #2b2d34 100%);
-            border-radius: 10px 10px 6px 6px;
-            box-shadow:
-                inset 0 2px 3px rgba(255,255,255,0.22),
-                inset 0 -4px 7px rgba(0,0,0,0.65),
-                inset 3px 0 4px rgba(255,255,255,0.12),
-                inset -3px 0 4px rgba(0,0,0,0.55);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 14px;
             transform: translateZ(20px);
-            filter: drop-shadow(0 15px 22px rgba(0,0,0,0.75));
-            border: 1px solid #22242a;
+            filter: drop-shadow(0 16px 24px rgba(0,0,0,0.78));
         }
 
-        .snes-top-ridges {
-            position: absolute;
-            top: 8px;
-            left: 18px;
-            right: 18px;
-            height: 8px;
+        /* Parte superior com o ressalto da etiqueta */
+        .snes-upper-section {
+            width: 100%;
             display: flex;
-            justify-content: space-between;
-            gap: 6px;
-            opacity: 0.55;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
         }
 
-        .snes-top-ridges span {
+        .snes-side-flange {
+            width: 22px;
+            height: 112px;
+            background: linear-gradient(180deg, #989ca6 0%, #7d818b 100%);
+            border-top: 2px solid #b5b9c2;
+            border-bottom: 1px solid #575a62;
+            position: relative;
+        }
+
+        .snes-side-flange.left {
+            border-radius: 6px 0 0 0;
+            border-left: 2px solid #b5b9c2;
+        }
+
+        .snes-side-flange.right {
+            border-radius: 0 6px 0 0;
+            border-right: 1px solid #52555d;
+        }
+
+        .snes-side-flange::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 24px;
+            height: 64px;
+            background: repeating-linear-gradient(
+                180deg,
+                rgba(40, 42, 48, 0.45) 0px,
+                rgba(40, 42, 48, 0.45) 3px,
+                rgba(255, 255, 255, 0.16) 3px,
+                rgba(255, 255, 255, 0.16) 6px
+            );
+        }
+
+        /* Etiqueta principal ocupando a largura do bloco central */
+        .snes-label-frame {
             flex: 1;
-            height: 100%;
-            border-radius: 2px;
-            background: rgba(0, 0, 0, 0.35);
-            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
-        }
-
-        .snes-label-recess {
-            width: 244px;
-            height: 126px;
-            margin-top: 8px;
-            padding: 3px;
-            background: #23252b;
-            border-radius: 5px;
-            box-shadow:
-                inset 0 2px 5px rgba(0,0,0,0.8),
-                0 1px 1px rgba(255,255,255,0.12);
+            height: 124px;
+            background: linear-gradient(180deg, #a7abb5 0%, #868a94 100%);
+            border-top: 2px solid #c2c6cf;
+            border-left: 2px solid #b2b6c0;
+            border-right: 2px solid #63666e;
+            border-radius: 7px 7px 0 0;
+            padding: 4px 4px 0 4px;
             display: flex;
         }
 
         .snes-label-sticker {
             width: 100%;
             height: 100%;
-            border-radius: 3px;
+            border-radius: 5px 5px 0 0;
             overflow: hidden;
             position: relative;
-            background: #141414;
-            border: 1px solid #0b0b0d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #0d0d0f;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.75);
         }
 
         .snes-label-sticker img {
@@ -155,7 +165,7 @@
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(255,255,255,0.24),
+                rgba(255,255,255,0.22),
                 transparent
             );
             transform: skewX(-25deg);
@@ -164,8 +174,76 @@
             pointer-events: none;
         }
 
-        .snes-cart-body:hover .snes-label-sticker::after {
+        .snes-cart-shell:hover .snes-label-sticker::after {
             left: 160%;
+        }
+
+        /* Corpo inferior cinza com sulcos laterais e rebaixo central */
+        .snes-lower-body {
+            width: 100%;
+            height: 92px;
+            background: linear-gradient(180deg, #8b8f99 0%, #767a84 65%, #666a73 100%);
+            border-left: 2px solid #a8acb6;
+            border-right: 1px solid #52555d;
+            border-bottom: 2px solid #4c4f57;
+            border-radius: 0 0 6px 6px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.2),
+                inset 0 -4px 7px rgba(0, 0, 0, 0.45);
+        }
+
+        .snes-lower-body::before,
+        .snes-lower-body::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            width: 18px;
+            height: 76px;
+            background: repeating-linear-gradient(
+                180deg,
+                rgba(42, 44, 50, 0.48) 0px,
+                rgba(42, 44, 50, 0.48) 3px,
+                rgba(255, 255, 255, 0.16) 3px,
+                rgba(255, 255, 255, 0.16) 7px
+            );
+        }
+
+        .snes-lower-body::before {
+            left: 0;
+        }
+
+        .snes-lower-body::after {
+            right: 0;
+        }
+
+        .snes-grip-recess {
+            width: 168px;
+            height: 74px;
+            border-radius: 5px;
+            background: linear-gradient(180deg, #777b85 0%, #868a94 100%);
+            border: 1px solid #5b5e66;
+            box-shadow:
+                inset 0 2px 4px rgba(35, 37, 42, 0.48),
+                0 1px 0 rgba(255, 255, 255, 0.22);
+            position: relative;
+        }
+
+        .snes-grip-tab {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 36px;
+            background: linear-gradient(180deg, #8b8f99 0%, #787c86 100%);
+            border-left: 1px solid #5c5f67;
+            border-right: 1px solid #5c5f67;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 2px 3px rgba(30, 32, 36, 0.35);
         }
 
         /* Informações */
@@ -260,8 +338,8 @@
         }
 
         @media (max-width: 400px) {
-            .snes-cart-body {
-                transform: scale(0.88) translateZ(20px);
+            .snes-cart-shell {
+                transform: scale(0.86) translateZ(20px);
             }
 
             #game-card {
@@ -282,17 +360,23 @@
 
         <!-- Cartucho Super Nintendo -->
         <div class="cartridge-wrapper" id="cartridge3d">
-            <div class="snes-cart-body">
-                <div class="snes-top-ridges">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
+            <div class="snes-cart-shell">
+                <div class="snes-upper-section">
+                    <div class="snes-side-flange left"></div>
+                    <div class="snes-label-frame">
+                        <div class="snes-label-sticker">
+                            <img
+                                id="cover-img"
+                                alt="Capa Street Chaves 2 - Boss Edition"
+                            >
+                        </div>
+                    </div>
+                    <div class="snes-side-flange right"></div>
                 </div>
 
-                <div class="snes-label-recess">
-                    <div class="snes-label-sticker">
-                        <img
-                            id="cover-img"
-                            alt="Capa Street Chaves 2 - Boss Edition"
-                        >
+                <div class="snes-lower-body">
+                    <div class="snes-grip-recess">
+                        <div class="snes-grip-tab"></div>
                     </div>
                 </div>
             </div>
@@ -363,7 +447,6 @@
         });
 
         /* Configuração dos ficheiros do repositório */
-        // Coloca o ficheiro .smc na mesma pasta deste index.html (ou ajusta o nome abaixo)
         const ROM_FILE = 'Street Chaves 2 - Boss Edition [snesforever.com.br].smc';
 
         const CDN_BASES = [
